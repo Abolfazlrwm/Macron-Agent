@@ -50,8 +50,10 @@ export function shortPath(path: string, home: string): string {
   if (/^[A-Za-z]:(?:[\\/]|$)|^\\\\/.test(path) || /^[A-Za-z]:[\\/]|^\\\\/.test(home)) {
     return path.replace(/\//g, "\\");
   }
-  if (home && (path === home || path.startsWith(home + "/") || path.startsWith(home + "\\"))) return "~" + path.slice(home.length);
-  return path;
+  if (!home) return path;
+  const prefix = home.replace(/\/+$/, "");
+  if (path === home || path === prefix) return "~";
+  return path.startsWith(prefix + "/") ? "~" + path.slice(prefix.length) : path;
 }
 
 export function projectName(p: Summary | undefined, defaultId: string): string {
